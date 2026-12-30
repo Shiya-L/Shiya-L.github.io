@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15152a">
+  <title>离谱脑洞研究所</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <main id="game" aria-label="离谱脑洞研究所">
+    <canvas id="canvas" aria-label="解谜场景。也可以使用下方线索按钮操作。"></canvas>
+    <div class="mast"><span class="mark" aria-hidden="true"></span> 脑洞研究所</div>
+    <section id="title" class="screen title" aria-labelledby="title-text">
+      <div class="hero">
+        <div class="issue">一本正经的离谱漫画</div>
+        <h1 id="title-text"><span>离谱脑洞</span><em>研究所</em></h1>
+        <p>满嘴跑火车，仔细一想还真有道理。</p>
+      </div>
+      <div class="launch">
+        <div class="selectors">
+          <label>选择案件<select id="stage"></select></label>
+          <label>模式<select id="mode"><option value="story">故事模式</option><option value="blitz">挑战 · 3次机会</option></select></label>
+        </div>
+        <button class="primary" id="play">开始游戏 <span aria-hidden="true">→</span></button>
+        <div class="launch-note">10 个案件 <i></i> 点击、拖动，换个思路</div>
+      </div>
+    </section>
+    <section id="play-ui" class="screen" aria-label="案件进行中" hidden>
+      <div class="top-buttons">
+        <button id="pause" class="small" aria-label="暂停" title="暂停"><span class="pause-icon" aria-hidden="true"></span></button>
+        <button id="sound" class="small" aria-pressed="true" aria-label="音效" title="音效"><span class="sound-icon" aria-hidden="true"></span></button>
+      </div>
+      <div class="challenge">
+        <div class="case-line"><span id="case-number"></span><span id="score"></span></div>
+        <h2 id="case-title"></h2>
+        <p id="prompt"></p>
+      </div>
+      <div class="dock">
+        <div class="feedback"><p id="feedback" aria-live="polite"></p><button id="hint">提示</button></div>
+        <div class="progress" id="progress" role="progressbar" aria-label="案件进度" aria-valuemin="0"></div>
+        <div class="dock-foot"><span id="interaction"></span><span id="tries"></span></div>
+      </div>
+      <div id="clues" class="clues" aria-label="线索按钮"></div>
+    </section>
+    <section id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" hidden>
+      <div class="result-panel">
+        <div id="overlay-label" class="issue"></div>
+        <h2 id="overlay-title"></h2>
+        <p id="overlay-copy"></p>
+        <button id="continue" class="primary"></button>
+        <button id="menu" class="quiet">选择案件</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+
+<!-- amp-studio-override:start --><style data-amp-studio>:root { --amp-accent: #ff4f89; } button, .btn { accent-color: #ff4f89; }</style><div id="amp-studio-badge" style="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;background:rgba(15,23,42,.72);color:#fff;border:1px solid #ff4f89;backdrop-filter:blur(6px);padding:4px 12px;border-radius:999px;font:600 12px/1.4 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:opacity .6s;">离谱脑洞研究所：别按常理出牌！</div><script>(function(){var b=document.getElementById('amp-studio-badge');if(b)setTimeout(function(){b.style.opacity='0';setTimeout(function(){b.remove();},650);},3200);})();</script><!-- amp-studio-override:end -->
+</body>
+</html>

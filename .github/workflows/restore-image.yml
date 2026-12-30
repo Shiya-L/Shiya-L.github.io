@@ -1,0 +1,37 @@
+name: Restore game image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - absurd-comic-lab/assets/bg.jpg.base64
+      - .github/workflows/restore-image.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and commit image
+        run: |
+          set -euo pipefail
+          src=absurd-comic-lab/assets/bg.jpg.base64
+          dst=absurd-comic-lab/assets/bg.jpg
+          if [ ! -f "$src" ]; then
+            echo "No encoded image to restore."
+            exit 0
+          fi
+          base64 --decode "$src" > "$dst"
+          echo "b9631e451e399a2c57d6acd39e6e5ec62deef295836983689e7e06f1ec4dc7cb  $dst" | sha256sum --check
+          git add "$dst"
+          git rm "$src"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Restore original game background image"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1
