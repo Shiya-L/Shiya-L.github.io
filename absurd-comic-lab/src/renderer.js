@@ -1,3 +1,4 @@
+import { backgroundURL } from './background.js';
 import { ART, HEIGHT, THEMES, WIDTH } from './config.js';
 
 const { ink, paper, pink, gold, mint, purple, white } = ART;
@@ -8,7 +9,7 @@ export class Renderer {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
     this.image = new Image();
-    this.image.src = './assets/bg.jpg';
+    this.image.src = backgroundURL;
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.particles = [];
     this.popups = [];
